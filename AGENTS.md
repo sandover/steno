@@ -55,8 +55,9 @@ Protect this narrow product. The core loop is Record, Stop, Copy, Done.
   the UI immediately; audio cleanup happens when inference exits or on relaunch.
 - Use explicit state with obvious transitions. Avoid hidden global state.
 - Keep components small, independent, and testable; prefer pure state logic.
-- Start every non-trivial source file with a 5-15 line comment stating its
-  purpose, key exports, and invariants.
+- Document assumptions a maintainer could easily break near the code that
+  relies on them. For example, explain why Reset can clear the screen while
+  inference still needs the recording.
 - Write a failing test for each behavior change, then write the least code that
   passes it. Keep all passing tests green.
 - Update `SPEC.md` when product behavior or technical boundaries change.
